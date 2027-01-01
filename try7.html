@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Library System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif
+    }
+
+    /* Custom Sleek Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+
+    body {
+      background: #020617;
+      color: #e5e7eb
+    }
+
+    .login-page {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #020617, #0f172a);
+    }
+
+    .login-box {
+      width: 360px;
+      background: #020617;
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(56, 189, 248, .3);
+    }
+
+    .login-box h2 {
+      text-align: center;
+      color: #38bdf8;
+      margin-bottom: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      cursor: pointer;
+      color: #94a3b8;
+    }
+
+    .tab.active {
+      color: #38bdf8;
+      border-bottom: 3px solid #38bdf8;
+    }
+
+    .input-box {
+      position: relative;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      background: #020617;
+      border: 1px solid #1e293b;
+      color: white;
+      border-radius: 8px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+      background: #0f172a;
+    }
+
+    .eye {
+      position: absolute;
+      right: 12px;
+      top: 22px;
+      cursor: pointer;
+      color: #94a3b8;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #38bdf8;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #38bdf8
+    }
+
+    .app {
+      display: none;
+      height: 100vh;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 230px;
+      background: #020617;
+      border-right: 1px solid #1e293b;
+    }
+
+    .sidebar h2 {
+      color: #38bdf8;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px;
+      padding: 14px;
+      border-radius: 10px;
+      color: #cbd5f5;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: #38bdf8;
+      color: #020617;
+      transform: translateX(5px) scale(1.05);
+      font-weight: bold;
+    }
+
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      text-align: right
+    }
+
+    .topbar button {
+      width: auto;
+      background: #ef4444;
+    }
+
+    .topbar button:hover {
+      background: #dc2626
+    }
+
+    section {
+      display: none;
+    }
+
+    .cards {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      flex: 1;
+      min-width: 200px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      padding: 22px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(59, 130, 246, .25);
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 5px 25px rgba(59, 130, 246, 0.5);
+      border-color: #38bdf8;
+    }
+
+    .card i {
+      font-size: 32px;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      color: #94a3b8
+    }
+
+    .card p {
+      font-size: 22px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th,
+    td {
+      padding: 12px;
+    }
+
+    th {
+      background: #1e293b;
+      color: #38bdf8;
+    }
+
+    td {
+      border-bottom: 1px solid #1e293b;
+    }
+
+    tr:hover {
+      background: #0f172a;
+    }
+
+    .action-btn:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    .add-btn {
+      background: #38bdf8;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .add-btn:hover {
+      background: #0284c7;
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .7);
+    }
+
+    .modal-content {
+      background: #020617;
+      border: 1px solid #1e293b;
+      padding: 20px;
+      width: 400px;
+      margin: 40px auto;
+      border-radius: 16px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .close {
+      float: right;
+      cursor: pointer;
+      color: #ef4444;
+    }
+
+    /* AI Chatbot Styles */
+    .chat-widget {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+    }
+
+    .chat-btn {
+      background: #3b82f6;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: none;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.5);
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .chat-btn:hover {
+      transform: scale(1.1);
+      background: #2563eb;
+    }
+
+    .chat-window {
+      position: absolute;
+      bottom: 80px;
+      right: 0;
+      width: 350px;
+      height: 450px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: #1e293b;
+      padding: 15px;
+      color: #38bdf8;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: #3b82f6;
+      color: white;
+      border-bottom-right-radius: 2px;
+    }
+
+    .msg-ai {
+      align-self: flex-start;
+      background: #1e293b;
+      color: #cbd5e1;
+      border-bottom-left-radius: 2px;
+    }
+
+    .chat-input-area {
+      display: flex;
+      padding: 10px;
+      background: #1e293b;
+      border-top: 1px solid #334155;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: white;
+      margin-bottom: 0;
+      border-radius: 20px;
+      padding: 10px 15px;
+    }
+
+    .chat-input-area button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      margin-left: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <div class="login-page" id="loginPage">
+    <div class="login-box">
+      <h1 style="color: white; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; font-size: 28px;">
+        <i class="fa fa-book-reader" style="color: #38bdf8; margin-right: 8px;"></i>
+        Smart Library
+      </h1>
+      <p style="color: #94a3b8; font-size: 14px; margin-bottom: 25px;">Welcome back! Please login to your account.</p>
+
+      <div class="tabs">
+        <div class="tab active" id="adminTab" onclick="switchTab('admin')">Admin</div>
+        <div class="tab" id="studentTab" onclick="switchTab('student')">Student</div>
+      </div>
+
+      <div id="adminForm">
+        <input id="adminUser" placeholder="Email / Username">
+        <div class="input-box">
+          <input id="adminPass" type="password" placeholder="Password">
+          <i class="fa fa-eye eye" onclick="togglePass('adminPass')"></i>
+        </div>
+        <button onclick="login('admin')">Login</button>
+
+        <div style="text-align: center; color: #64748b; font-size: 14px; margin: 15px 0;">- OR -</div>
+        <button id="googleSignInBtn"
+          style="background: white; color: #333; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; gap: 10px;">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" style="width: 18px;" /> Sign in
+          with Google
+        </button>
+      </div>
+
+      <div id="studentForm" style="display:none">
+        <input id="studentUser" placeholder="Roll Number">
+        <div class="input-box">
+          <input id="studentPass" type="password" placeholder="Password">
+          <i class="fa fa-eye eye" onclick="togglePass('studentPass')"></i>
+        </div>
+        <button onclick="login('student')">Login</button>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div class="app" id="app">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <div class="topbar"><button onclick="logout()">Logout</button></div>
+
+      <section id="dashboard">
+        <h2>Dashboard</h2>
+        <div class="cards">
+          <div class="card"><i class="fa fa-book"></i>
+            <h3>Total Books</h3>
+            <p id="totalBooks">0</p>
+          </div>
+          <div class="card"><i class="fa fa-book-open"></i>
+            <h3>Available Books</h3>
+            <p id="availableBooks">0</p>
+          </div>
+          <div class="card" id="totalStudentsCard"><i class="fa fa-user-graduate"></i>
+            <h3>Total Students</h3>
+            <p id="totalStudents">0</p>
+          </div>
+          <div class="card"><i class="fa fa-exchange-alt"></i>
+            <h3 id="booksIssuedTitle">Books Issued</h3>
+            <p id="booksIssued">0</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section id="students">
+        <h2>Students</h2>
+
+        <div id="studentDetailsBox" style="background: #1e293b; padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #f59e0b; display: none; position: relative;">
+          <span style="position: absolute; top: 10px; right: 15px; color: #94a3b8; font-size: 20px; cursor: pointer;" onclick="document.getElementById('studentDetailsBox').style.display='none'" title="Close">&times;</span>
+          <h3 style="color: #f59e0b; margin-bottom: 10px;"><i class="fa fa-info-circle" style="margin-right: 8px;"></i> Student Details</h3>
+          <p style="color: #94a3b8; font-size: 16px; margin-bottom: 5px;">Phone No: <span id="inlineStudentPhone" style="color: white; font-weight: bold; margin-left: 5px;">-</span></p>
+          <p style="color: #94a3b8; font-size: 16px; margin-bottom: 5px;">Class: <span id="inlineStudentClass" style="color: white; font-weight: bold; margin-left: 5px;">-</span></p>
+          <p style="color: #94a3b8; font-size: 16px;">Section: <span id="inlineStudentSection" style="color: white; font-weight: bold; margin-left: 5px;">-</span></p>
+        </div>
+
+        <button class="add-btn" onclick="openModal('studentModal')">Add Student</button>
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>Email</th>
+            <th>RFID</th>
+          </tr>
+        </table>
+      </section>
+
+      <!-- BOOKS -->
+      <section id="books">
+        <h2>Books</h2>
+
+        <div id="bookLocationBox" style="background: #1e293b; padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #38bdf8; display: none; position: relative;">
+          <span style="position: absolute; top: 10px; right: 15px; color: #94a3b8; font-size: 20px; cursor: pointer;" onclick="document.getElementById('bookLocationBox').style.display='none'" title="Close">&times;</span>
+          <h3 style="color: #38bdf8; margin-bottom: 10px;"><i class="fa fa-map-marker-alt" style="margin-right: 8px;"></i> Selected Book Location</h3>
+          <p style="color: #94a3b8; font-size: 16px; margin-bottom: 5px;">Row Number: <span id="inlineLocRow" style="color: white; font-weight: bold; margin-left: 5px;">-</span></p>
+          <p style="color: #94a3b8; font-size: 16px;">Column Number: <span id="inlineLocCol" style="color: white; font-weight: bold; margin-left: 5px;">-</span></p>
+        </div>
+
+        <div id="adminBookControls">
+          <button class="add-btn" onclick="openModal('bookModal')">Add Book</button>
+          <button class="add-btn" onclick="openModal('issueModal')">Issue Book</button>
+          <button class="add-btn" onclick="openModal('returnModal')">Return Book</button>
+        </div>
+
+        <table>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>RFID</th>
+            <th>Total</th>
+            <th>Available</th>
+          </tr>
+        </table>
+      </section>
+
+      <!-- TRANSACTIONS -->
+      <section id="transactions">
+        <h2>Transactions</h2>
+
+        <div id="quickScanPanel"
+          style="background: #0f172a; padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #1e293b; display: none;">
+          <h3 style="color: #38bdf8; margin-bottom: 10px;"><i class="fa fa-wifi"></i> Quick Scan Dashboard (Manual &
+            Auto)</h3>
+          <p style="color: #94a3b8; font-size: 14px; margin-bottom: 15px;">Connect your Arduino RFID Scanner to quickly
+            scan Student Cards and Book Tags. Or, you can manually type the Rolls/RFIDs below.</p>
+          <button id="connectSerialBtn" class="add-btn" onclick="connectRFID()"
+            style="background: #10b981; width: auto;">Connect Scanner</button>
+          <span id="scanStatus"
+            style="margin-left: 15px; color: #fbbf24; font-size: 14px; font-weight: bold;">Disconnected</span>
+
+          <div style="display: flex; gap: 15px; margin-top: 20px;">
+            <input id="quickScanRoll" placeholder="Student Roll No (Auto-filled by Scanner or Type Here)"
+              style="background: #1e293b; color: #cbd5f5; flex: 1;">
+            <input id="quickScanRFID" placeholder="Book RFID (Auto-filled by Scanner or Type Here)"
+              style="background: #1e293b; color: #cbd5f5; flex: 1;">
+          </div>
+          <p style="color: #64748b; font-size: 12px; margin-top: 5px;">* If disconnected, type the Roll No and Book RFID
+            manually, then click an action.</p>
+          <div style="display: flex; gap: 15px; margin-top: 10px;">
+            <button onclick="quickIssueBook()" style="background: #3b82f6; width: auto; padding: 10px 20px;">Issue
+              Book</button>
+            <button onclick="quickReturnBook()" style="background: #8b5cf6; width: auto; padding: 10px 20px;">Return
+              Book</button>
+          </div>
+        </div>
+
+        <table>
+          <tr>
+            <th>Student</th>
+            <th>Book</th>
+            <th>RFID</th>
+            <th>Issue</th>
+            <th>Due</th>
+            <th>Return</th>
+            <th>Fine</th>
+          </tr>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal" id="studentModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('studentModal')">&times;</span>
+      <h3>Add Student</h3>
+      <input id="studentName" placeholder="Name">
+      <input id="studentRoll" placeholder="Roll No">
+      <input id="studentEmail" placeholder="Email">
+      <input id="studentRFID" placeholder="RFID UID">
+      <input id="studentPhone" placeholder="Phone No">
+      <input id="studentClass" placeholder="Class">
+      <input id="studentSection" placeholder="Section">
+      <input id="studentPassword" type="password" placeholder="Password (default: student123)">
+      <button onclick="addStudent()">Add</button>
+    </div>
+  </div>
+
+  <div class="modal" id="bookModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('bookModal')">&times;</span>
+      <h3>Add Book</h3>
+      <input id="bookTitle" placeholder="Title">
+      <input id="bookAuthor" placeholder="Author">
+      <input id="bookRFID" placeholder="RFID UID">
+      <input id="bookTotal" placeholder="Total Copies">
+      <input id="bookRow" placeholder="Library Row Number (e.g., 4)">
+      <input id="bookCol" placeholder="Library Column Number (e.g., 12)">
+      <button onclick="addBook()">Add</button>
+    </div>
+  </div>
+
+  <div class="modal" id="issueModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('issueModal')">&times;</span>
+      <h3>Issue Book</h3>
+      <input id="issueRoll" placeholder="Student Roll No">
+      <input id="issueRFID" placeholder="Book RFID">
+      <button onclick="issueBook()">Issue</button>
+    </div>
+  </div>
+
+  <div class="modal" id="returnModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('returnModal')">&times;</span>
+      <h3>Return Book</h3>
+      <input id="returnRoll" placeholder="Student Roll No">
+      <input id="returnRFID" placeholder="Book RFID">
+      <button onclick="returnBook()">Return</button>
+    </div>
+  </div>
+
+  <div class="modal" id="editStudentModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('editStudentModal')">&times;</span>
+      <h3>Edit Student</h3>
+      <input id="editStudentRoll" type="text" readonly style="background: #334155; color: #94a3b8; cursor: not-allowed;" title="Roll number cannot be edited">
+      <input id="editStudentName" placeholder="Name">
+      <input id="editStudentEmail" placeholder="Email">
+      <input id="editStudentPhone" placeholder="Phone No">
+      <input id="editStudentClass" placeholder="Class">
+      <input id="editStudentSection" placeholder="Section">
+      <input id="editStudentPassword" type="password" placeholder="New Password (or leave blank to keep current)">
+      <button onclick="saveEditStudent()">Save Changes</button>
+    </div>
+  </div>
+
+  <div class="modal" id="editBookModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('editBookModal')">&times;</span>
+      <h3>Edit Book</h3>
+      <input id="editBookRFID" type="text" readonly style="background: #334155; color: #94a3b8; cursor: not-allowed;" title="RFID cannot be edited">
+      <input id="editBookTitle" placeholder="Title">
+      <input id="editBookAuthor" placeholder="Author">
+      <input id="editBookTotal" placeholder="Total Copies">
+      <input id="editBookRow" placeholder="Library Row Number (e.g., 4)">
+      <input id="editBookCol" placeholder="Library Column Number (e.g., 12)">
+      <button onclick="saveEditBook()">Save Changes</button>
+    </div>
+  </div>
+
+  <script>
+    let role = "";
+    let currentUser = "";
+
+    // Exposed for the Google Auth module script
+    window.googleLoginSuccess = function () {
+      role = "admin";
+      loadApp();
+    };
+
+    function switchTab(t) {
+      adminForm.style.display = t === "admin" ? "block" : "none";
+      studentForm.style.display = t === "student" ? "block" : "none";
+      adminTab.classList.toggle("active", t === "admin");
+      studentTab.classList.toggle("active", t === "student");
+    }
+    function togglePass(id) {
+      const x = document.getElementById(id);
+      x.type = x.type === "password" ? "text" : "password";
+    }
+    async function login(t) {
+      if (t === "admin") {
+        const username = adminUser.value;
+        const password = adminPass.value;
+
+        if (!username || !password) {
+          alert("Please enter both Username and Password");
+          return;
+        }
+
+        try {
+          const res = await fetch("http://127.0.0.1:5000/verify-admin", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: username, password: password })
+          });
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            role = "admin";
+            loadApp();
+          } else {
+            alert("Invalid Login: " + (data.message || "Unknown error"));
+          }
+        } catch (err) {
+          alert("Failed to connect to backend: " + err);
+        }
+      } else if (t === "student") {
+        const roll = studentUser.value;
+        const password = studentPass.value;
+
+        if (!roll || !password) {
+          alert("Please enter both Roll No and Password");
+          return;
+        }
+
+        try {
+          const res = await fetch("http://127.0.0.1:5000/verify-student", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ roll: roll, password: password })
+          });
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            role = "student";
+            currentUser = roll;
+            loadApp();
+          } else {
+            alert("Invalid Login: " + (data.message || "Unknown error"));
+          }
+        } catch (err) {
+          alert("Failed to connect to backend: " + err);
+        }
+      } else {
+        alert("Invalid Login");
+      }
+    }
+    function loadApp() {
+      loginPage.style.display = "none"; app.style.display = "flex";
+      let sidebarContent = `<h2>Library</h2>
+  <a onclick="showTab('dashboard')"><i class="fa fa-home"></i> Dashboard</a>
+  ${role === "admin" ? '<a onclick="showTab(\'students\')"><i class="fa fa-user-graduate"></i> Students</a>' : ''}
+  <a onclick="showTab('books')"><i class="fa fa-book"></i> Books</a>
+  <a onclick="showTab('transactions')"><i class="fa fa-exchange-alt"></i> Transactions</a>`;
+
+      sidebar.innerHTML = sidebarContent;
+
+      showTab("dashboard"); loadDashboard(); loadStudents(); loadBooks(); loadTransactions();
+
+      if (role === "student") {
+        const adminControls = document.getElementById("adminBookControls");
+        if (adminControls) adminControls.style.display = "none";
+        const quickScanPanel = document.getElementById("quickScanPanel");
+        if (quickScanPanel) quickScanPanel.style.display = "none";
+      } else {
+        const quickScanPanel = document.getElementById("quickScanPanel");
+        if (quickScanPanel) quickScanPanel.style.display = "block";
+      }
+
+    }
+    
+    // Global Enter key navigation
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        const active = document.activeElement;
+        if (active && active.tagName === 'INPUT') {
+          // Find the container (a modal or the login box)
+          const container = active.closest('.modal-content') || active.closest('.auth-box');
+          if (container) {
+            // Get all inputs that aren't hidden/readonly, plus the primary action button
+            const focusable = Array.from(container.querySelectorAll('input:not([type="hidden"]):not([readonly]), button'));
+            const idx = focusable.indexOf(active);
+            if (idx > -1 && idx < focusable.length - 1) {
+              e.preventDefault();
+              focusable[idx + 1].focus();
+              
+              // If the next element is the save/add/login button, just click it for them!
+              if (focusable[idx + 1].tagName === 'BUTTON') {
+                 focusable[idx + 1].click();
+              }
+            }
+          }
+        }
+      }
+    });
+
+    function showTab(id) { 
+      document.querySelectorAll("section").forEach(s => s.style.display = "none"); 
+      document.getElementById(id).style.display = "block"; 
+      
+      // Hide the location boxes when switching tabs
+      const locBox = document.getElementById("bookLocationBox");
+      if (locBox) locBox.style.display = "none";
+      const stuBox = document.getElementById("studentDetailsBox");
+      if (stuBox) stuBox.style.display = "none";
+    }
+    function logout() { location.reload(); }
+    function openModal(id) { document.getElementById(id).style.display = "block"; }
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+    function showLocation(row, col) {
+      document.getElementById('inlineLocRow').innerText = row;
+      document.getElementById('inlineLocCol').innerText = col;
+      const box = document.getElementById('bookLocationBox');
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function showStudentDetails(phone, studentClass, section) {
+      document.getElementById('inlineStudentPhone').innerText = phone;
+      document.getElementById('inlineStudentClass').innerText = studentClass;
+      document.getElementById('inlineStudentSection').innerText = section;
+      const box = document.getElementById('studentDetailsBox');
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // ===== API CALLS =====
+    async function loadStudents() {
+      const data = await fetch("http://127.0.0.1:5000/students").then(r => r.json());
+      let table = `<tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Email</th>
+        <th>RFID</th>
+        ${role === "admin" ? "<th>Action</th>" : ""}
+      </tr>`;
+
+      data.forEach(s => {
+        let phoneStr = s.phone || "Not assigned";
+        let classStr = s.student_class || "Not assigned";
+        let sectionStr = s.section || "Not assigned";
+        table += `<tr onclick="showStudentDetails('${phoneStr}', '${classStr}', '${sectionStr}')" style="cursor: pointer;" title="Click to view details">
+          <td>${s.name}</td>
+          <td>${s.roll}</td>
+          <td>${s.email}</td>
+          <td>${s.rfid}</td>
+          ${role === "admin" ? `<td onclick="event.stopPropagation();" style="display: flex; gap: 8px; justify-content: center;">
+            <button onclick="openEditStudent('${s.name}', '${s.roll}', '${s.email}', '${phoneStr}', '${classStr}', '${sectionStr}')" style="background: rgba(245, 158, 11, 0.2); border: 1px solid #f59e0b; padding: 4px 8px; border-radius: 4px; color: #f59e0b; cursor: pointer; font-size: 14px; transition: all 0.2s;" title="Edit Student" class="action-btn">
+              <i class="fa fa-edit"></i>
+            </button>
+            <button onclick="deleteStudent('${s.roll}')" style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; padding: 4px 8px; border-radius: 4px; color: #ef4444; cursor: pointer; font-size: 14px; transition: all 0.2s;" title="Delete Student" class="action-btn">
+              <i class="fa fa-trash"></i>
+            </button>
+          </td>` : ""}
+        </tr>`;
+      });
+      document.querySelector("#students table").innerHTML = table;
+    }
+
+    async function loadBooks() {
+      const data = await fetch("http://127.0.0.1:5000/books").then(r => r.json());
+
+      let table = `<tr>
+    <th>Title</th>
+    <th>Author</th>
+    <th>RFID</th>
+    <th>Total</th>
+    <th>Available</th>
+    ${role === "admin" ? "<th>Action</th>" : ""}
+  </tr>`;
+
+      data.forEach(b => {
+        let rowStr = b.row_number || "Not assigned";
+        let colStr = b.col_number || "Not assigned";
+        table += `<tr onclick="showLocation('${rowStr}', '${colStr}')" style="cursor: pointer;" title="Click to view location">
+      <td>${b.title}</td>
+      <td>${b.author}</td>
+      <td>${b.rfid}</td>
+      <td>${b.total_copies}</td>
+      <td>${b.available_copies}</td>
+      ${role === "admin" ? `<td onclick="event.stopPropagation();" style="display: flex; gap: 8px; justify-content: center;">
+        <button onclick="openEditBook('${b.title.replace(/'/g, "\\'")}', '${b.author.replace(/'/g, "\\'")}', '${b.rfid}', '${b.total_copies}', '${rowStr}', '${colStr}')" style="background: rgba(245, 158, 11, 0.2); border: 1px solid #f59e0b; padding: 4px 8px; border-radius: 4px; color: #f59e0b; cursor: pointer; font-size: 14px; transition: all 0.2s;" title="Edit Book" class="action-btn">
+          <i class="fa fa-edit"></i>
+        </button>
+        <button onclick="deleteBook('${b.rfid}')" style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; padding: 4px 8px; border-radius: 4px; color: #ef4444; cursor: pointer; font-size: 14px; transition: all 0.2s;" title="Delete Book" class="action-btn">
+          <i class="fa fa-trash"></i>
+        </button>
+      </td>` : ""}
+    </tr>`;
+      });
+
+      document.querySelector("#books table").innerHTML = table;
+    }
+    async function loadTransactions() {
+      let url = "http://127.0.0.1:5000/transactions";
+      if (role === "student" && currentUser) {
+        url += `?roll=${currentUser}`;
+      }
+      const data = await fetch(url).then(r => r.json());
+      let table = `<tr><th>Student</th><th>Book</th><th>RFID</th><th>Issue</th><th>Due</th><th>Return</th><th>Fine</th>${role === "admin" ? "<th>Action</th>" : ""}</tr>`;
+
+      data.forEach(t => {
+        let actionBtn = "";
+        if (role === "admin" && t.return_date !== "-") {
+          // It's returned, let admin delete the record
+          actionBtn = `<td style="text-align: center;"><button onclick="deleteTransaction('${t.student_roll}', '${t.rfid}')" style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; padding: 4px 8px; border-radius: 4px; color: #ef4444; cursor: pointer; font-size: 14px; transition: all 0.2s;" title="Clear Record" class="action-btn"><i class="fa fa-trash"></i></button></td>`;
+        } else if (role === "admin") {
+          actionBtn = `<td></td>`;
+        }
+
+        table += `<tr><td>${t.student}</td><td>${t.book}</td><td>${t.rfid}</td><td>${t.issue_date}</td><td>${t.due_date}</td><td>${t.return_date}</td><td>₹${t.fine}</td>${actionBtn}</tr>`;
+      });
+      document.querySelector("#transactions table").innerHTML = table;
+    }
+
+    async function loadDashboard() {
+      const students = await fetch("http://127.0.0.1:5000/students").then(r => r.json());
+      const books = await fetch("http://127.0.0.1:5000/books").then(r => r.json());
+
+      let txUrl = "http://127.0.0.1:5000/transactions";
+      if (role === "student" && currentUser) {
+        txUrl += `?roll=${currentUser}`;
+      }
+      const transactions = await fetch(txUrl).then(r => r.json());
+
+      const totalBooksCount = books.reduce((sum, b) => sum + (parseInt(b.total_copies) || 0), 0);
+      const availableBooksCount = books.reduce((sum, b) => sum + (parseInt(b.available_copies) || 0), 0);
+
+      document.getElementById("totalStudents").innerText = students.length;
+      document.getElementById("totalBooks").innerText = totalBooksCount;
+      document.getElementById("availableBooks").innerText = availableBooksCount;
+      document.getElementById("booksIssued").innerText = transactions.filter(t => t.return_date == "-").length;
+
+      if (role === "student") {
+        document.getElementById("totalStudentsCard").style.display = "none";
+        document.getElementById("booksIssuedTitle").innerText = "My Issued Books";
+      } else {
+        document.getElementById("totalStudentsCard").style.display = "block";
+        document.getElementById("booksIssuedTitle").innerText = "Total Books Issued";
+      }
+    }
+
+    // ===== ADD / ISSUE / RETURN =====
+    async function addStudent() {
+      const name = document.getElementById("studentName").value;
+      const roll = document.getElementById("studentRoll").value;
+      const email = document.getElementById("studentEmail").value;
+      const rfid = document.getElementById("studentRFID").value;
+      const phone = document.getElementById("studentPhone").value || "-";
+      const studentClass = document.getElementById("studentClass").value || "-";
+      const section = document.getElementById("studentSection").value || "-";
+      const password = document.getElementById("studentPassword").value || "student123";
+
+      try {
+        const res = await fetch("http://127.0.0.1:5000/add-student", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, roll, email, rfid, phone, student_class: studentClass, section, password })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          alert("Error: " + (data.error || "Failed to add student"));
+          return;
+        }
+
+        closeModal("studentModal");
+        loadStudents();
+        loadDashboard();
+      } catch (err) {
+        alert("Failed to connect to backend: " + err);
+      }
+    }
+
+    async function addBook() {
+      const title = document.getElementById("bookTitle").value;
+      const author = document.getElementById("bookAuthor").value;
+      const rfid = document.getElementById("bookRFID").value;
+      const total = parseInt(document.getElementById("bookTotal").value);
+      const row = document.getElementById("bookRow").value || "-";
+      const col = document.getElementById("bookCol").value || "-";
+
+      await fetch("http://127.0.0.1:5000/add-book", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: title,
+          author: author,
+          rfid: rfid,
+          total_copies: total,
+          row_number: row,
+          col_number: col
+        })
+      });
+      closeModal("bookModal"); loadBooks(); loadDashboard();
+    }
+
+    // ==== EDIT LOGIC ====
+    function openEditStudent(name, roll, email, phone, studentClass, section) {
+      document.getElementById("editStudentName").value = name;
+      document.getElementById("editStudentRoll").value = roll;
+      document.getElementById("editStudentEmail").value = email;
+      document.getElementById("editStudentPhone").value = phone === "Not assigned" ? "" : phone;
+      document.getElementById("editStudentClass").value = studentClass === "Not assigned" ? "" : studentClass;
+      document.getElementById("editStudentSection").value = section === "Not assigned" ? "" : section;
+      document.getElementById("editStudentPassword").value = "";
+      openModal("editStudentModal");
+    }
+
+    async function saveEditStudent() {
+      const name = document.getElementById("editStudentName").value;
+      const roll = document.getElementById("editStudentRoll").value;
+      const email = document.getElementById("editStudentEmail").value;
+      const phone = document.getElementById("editStudentPhone").value || "-";
+      const studentClass = document.getElementById("editStudentClass").value || "-";
+      const section = document.getElementById("editStudentSection").value || "-";
+      const password = document.getElementById("editStudentPassword").value;
+
+      try {
+        const res = await fetch("http://127.0.0.1:5000/edit-student", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, roll, email, phone, student_class: studentClass, section, password })
+        });
+        const data = await res.json();
+        if (!res.ok) { alert("Error: " + (data.error || "Failed to edit")); return; }
+        
+        closeModal("editStudentModal");
+        loadStudents();
+      } catch (err) { alert("Error connecting to server"); }
+    }
+
+    function openEditBook(title, author, rfid, total, row, col) {
+      document.getElementById("editBookTitle").value = title;
+      document.getElementById("editBookAuthor").value = author;
+      document.getElementById("editBookRFID").value = rfid;
+      document.getElementById("editBookTotal").value = total;
+      document.getElementById("editBookRow").value = row === "Not assigned" ? "" : row;
+      document.getElementById("editBookCol").value = col === "Not assigned" ? "" : col;
+      openModal("editBookModal");
+    }
+
+    async function saveEditBook() {
+      const title = document.getElementById("editBookTitle").value;
+      const author = document.getElementById("editBookAuthor").value;
+      const rfid = document.getElementById("editBookRFID").value;
+      const total = parseInt(document.getElementById("editBookTotal").value);
+      const row = document.getElementById("editBookRow").value || "-";
+      const col = document.getElementById("editBookCol").value || "-";
+
+      try {
+        const res = await fetch("http://127.0.0.1:5000/edit-book", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title, author, rfid, total_copies: total, row_number: row, col_number: col })
+        });
+        const data = await res.json();
+        if (!res.ok) { alert("Error: " + (data.error || "Failed to edit")); return; }
+        
+        closeModal("editBookModal");
+        loadBooks();
+        loadDashboard();
+      } catch (err) { alert("Error connecting to server"); }
+    }
+
+    async function issueBook() {
+      const roll = document.getElementById("issueRoll").value;
+      const rfid = document.getElementById("issueRFID").value;
+      await fetch("http://127.0.0.1:5000/issue-book", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ roll, rfid }) });
+      closeModal("issueModal"); loadBooks(); loadTransactions(); loadDashboard();
+    }
+    async function returnBook() {
+      const roll = document.getElementById("returnRoll").value;
+      const rfid = document.getElementById("returnRFID").value;
+
+      await fetch("http://127.0.0.1:5000/return-book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          roll: roll,
+          rfid: rfid
+        })
+      });
+
+      alert("Book Returned Successfully");
+
+      closeModal("returnModal");
+      loadBooks();
+      loadTransactions();
+      loadDashboard();
+    }
+
+    async function deleteBook(rfid) {
+      if (!confirm("Delete this book?")) return;
+
+      await fetch("http://127.0.0.1:5000/delete-book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rfid })
+      });
+
+      loadBooks();
+      loadDashboard();
+    }
+
+    async function deleteStudent(roll) {
+      if (!confirm("Are you sure you want to delete this student?")) return;
+
+      const res = await fetch("http://127.0.0.1:5000/delete-student", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ roll })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        alert("Error: " + data.error);
+        return;
+      }
+
+      loadStudents();
+      loadDashboard();
+    }
+
+    async function deleteTransaction(roll, rfid) {
+      if (!confirm("Are you sure you want to delete this completed transaction history?")) return;
+
+      await fetch("http://127.0.0.1:5000/delete-transaction", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ roll, rfid })
+      });
+
+      loadTransactions();
+      loadDashboard();
+    }
+
+    // ===== AI CHATBOT LOGIC =====
+    function toggleChat() {
+      const w = document.getElementById('chatWindow');
+      w.style.display = w.style.display === 'none' || w.style.display === '' ? 'flex' : 'none';
+    }
+
+    function handleChatKey(event) {
+      if (event.key === 'Enter') sendMessage();
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const chatMessages = document.getElementById('chatMessages');
+
+      // Add User Message
+      chatMessages.innerHTML += `<div class="message msg-user">${text}</div>`;
+      input.value = '';
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Add "Thinking" Message
+      const thinkingId = 'thinking-' + Date.now();
+      chatMessages.innerHTML += `<div class="message msg-ai" id="${thinkingId}">Thinking...</div>`;
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      try {
+        const res = await fetch("http://127.0.0.1:5000/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+
+        // Replace thinking with actual reply
+        const thinkingMsg = document.getElementById(thinkingId);
+        if (thinkingMsg) {
+          thinkingMsg.innerHTML = data.reply ? data.reply.replace(/\n/g, '<br>') : "Error: " + data.error;
+        }
+      } catch (err) {
+        const thinkingMsg = document.getElementById(thinkingId);
+        if (thinkingMsg) thinkingMsg.innerHTML = "Sorry, the AI Server is disconnected!";
+      }
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // ===== WEB SERIAL API (RFID SCANNER) =====
+    let port;
+    let reader;
+    let writer;
+
+    async function connectRFID() {
+      try {
+        port = await navigator.serial.requestPort();
+        await port.open({ baudRate: 9600 });
+        const textEncoder = new TextEncoderStream();
+        const writableStreamClosed = textEncoder.readable.pipeTo(port.writable);
+        writer = textEncoder.writable.getWriter();
+
+        document.getElementById("scanStatus").innerText = "Connected! Ready to Scan.";
+        document.getElementById("scanStatus").style.color = "#10b981";
+        document.getElementById("connectSerialBtn").innerText = "Scanner Connected";
+        document.getElementById("connectSerialBtn").style.background = "#059669";
+        readSerialLoop();
+      } catch (err) {
+        console.error("Error connecting to serial port:", err);
+        alert("Failed to connect to the scanner. Please ensure it's plugged in and you use Chrome/Edge.");
+      }
+    }
+
+    async function sendToArduino(message) {
+      if (writer) {
+        try {
+          await writer.write(message + '\n');
+        } catch (err) {
+          console.error("Failed to write to Arduino:", err);
+        }
+      }
+    }
+
+
+    async function readSerialLoop() {
+      const textDecoder = new TextDecoderStream();
+      const readableStreamClosed = port.readable.pipeTo(textDecoder.writable);
+      reader = textDecoder.readable.getReader();
+      let buffer = "";
+
+      try {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          if (value) {
+            buffer += value;
+            let lines = buffer.split('\n');
+            buffer = lines.pop(); // Keep incomplete line in buffer
+            for (let line of lines) {
+              line = line.replace('\r', '').trim();
+              if (line.length > 0) {
+                console.log("Scanned UID:", line);
+                await handleRFIDScan(line);
+              }
+            }
+          }
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        if (reader) reader.releaseLock();
+      }
+    }
+
+    async function handleRFIDScan(line) {
+      // Ignore Arduino UI messages sent over Serial
+      if (line === "Library System Started" || line.startsWith("Ready to Scan") || line.startsWith("ACCESS DENIED") || line.startsWith("Scanned:") || line === "Book Issued" || line === "Book Returned") {
+        console.log("Arduino Display Msg:", line);
+        return;
+      }
+
+
+      // Ignore Arduino UI messages sent over Serial
+      if (line === "Library System Started" || line.startsWith("Scan ") || line.startsWith("ACCESS DENIED") || line.startsWith("Scanned ") || line === "Book Issued" || line === "Book Returned") {
+        console.log("Arduino Display Msg:", line);
+        return;
+      }
+
+      // Extract UID
+      let uid = "";
+      if (line.startsWith("UID:")) {
+        uid = line.substring(4).trim();
+      } else {
+        const isHex = /^[0-9A-F]+$/.test(line);
+        if (isHex && line.length > 4) uid = line;
+      }
+
+      if (!uid) return; // If we couldn't parse a UID, just return
+
+      // Check if UID belongs to a student
+      const students = await fetch("http://127.0.0.1:5000/students").then(r => r.json()).catch(() => []);
+      const student = students.find(s => s.rfid === uid);
+
+      if (student) {
+        document.getElementById("quickScanRoll").value = student.roll;
+
+        // Auto-fill other modals if they are open
+        const issueRoll = document.getElementById("issueRoll");
+        if (issueRoll && document.getElementById("issueModal").style.display === "block") issueRoll.value = student.roll;
+
+        const returnRoll = document.getElementById("returnRoll");
+        if (returnRoll && document.getElementById("returnModal").style.display === "block") returnRoll.value = student.roll;
+
+        sendToArduino(`Hi ${student.name}`);
+
+        await checkAutoSubmit();
+        return;
+      }
+
+      // Check if UID belongs to a book
+      const books = await fetch("http://127.0.0.1:5000/books").then(r => r.json()).catch(() => []);
+      const book = books.find(b => b.rfid === uid);
+
+      if (book) {
+        document.getElementById("quickScanRFID").value = book.rfid;
+
+        // Auto-fill other modals if they are open
+        const issueRFID = document.getElementById("issueRFID");
+        if (issueRFID && document.getElementById("issueModal").style.display === "block") issueRFID.value = book.rfid;
+
+        const returnRFID = document.getElementById("returnRFID");
+        if (returnRFID && document.getElementById("returnModal").style.display === "block") returnRFID.value = book.rfid;
+
+        sendToArduino(`Book: ${book.title.substring(0, 10)}`);
+
+        await checkAutoSubmit();
+        return;
+      }
+
+      // If neither, alert the user
+      sendToArduino("Unknown Tag!");
+      alert(`Scanned Unknown Tag: ${uid}. You can copy this UID if you are adding a new student/book.`);
+
+      // Attempt to auto fill add modals since it's an unknown tag
+      const studentRFID = document.getElementById("studentRFID");
+      if (studentRFID && document.getElementById("studentModal").style.display === "block") studentRFID.value = uid;
+
+      const bookRFID = document.getElementById("bookRFID");
+      if (bookRFID && document.getElementById("bookModal").style.display === "block") bookRFID.value = uid;
+    }
+
+    async function checkAutoSubmit() {
+      const roll = document.getElementById("quickScanRoll").value;
+      const rfid = document.getElementById("quickScanRFID").value;
+
+      if (roll && rfid) {
+        // We have both a student and a book scanned!
+        // First let's check if the user already has it (so we return it)
+        const transactions = await fetch("http://127.0.0.1:5000/transactions").then(r => r.json());
+        const hasBook = transactions.some(t => t.student_roll === roll && t.rfid === rfid && t.return_date === "-");
+
+        if (hasBook) {
+          await quickReturnBook();
+        } else {
+          await quickIssueBook();
+        }
+      }
+    }
+
+    async function quickIssueBook() {
+      const roll = document.getElementById("quickScanRoll").value;
+      const rfid = document.getElementById("quickScanRFID").value;
+      if (!roll || !rfid) {
+        alert("Please scan both a Student Card and a Book Tag first!");
+        return;
+      }
+      const res = await fetch("http://127.0.0.1:5000/issue-book", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ roll, rfid })
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        sendToArduino("Book Issued!");
+        alert("Book Issued Successfully!");
+      } else {
+        sendToArduino("Issue Failed!");
+        alert("Error: " + data.error);
+      }
+
+      document.getElementById("quickScanRoll").value = "";
+      document.getElementById("quickScanRFID").value = "";
+      loadBooks(); loadTransactions(); loadDashboard();
+    }
+
+    async function quickReturnBook() {
+      const roll = document.getElementById("quickScanRoll").value;
+      const rfid = document.getElementById("quickScanRFID").value;
+      if (!roll || !rfid) {
+        alert("Please scan both a Student Card and a Book Tag first!");
+        return;
+      }
+
+      const res = await fetch("http://127.0.0.1:5000/return-book", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ roll, rfid })
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        sendToArduino("Book Returned!");
+        alert("Book Returned Successfully!");
+      } else {
+        sendToArduino("Return Failed!");
+        alert("Error: " + data.error);
+      }
+
+      document.getElementById("quickScanRoll").value = "";
+      document.getElementById("quickScanRFID").value = "";
+      loadBooks(); loadTransactions(); loadDashboard();
+    }
+  </script>
+
+  <!-- AI Chatbot Widget -->
+  <div class="chat-widget" id="chatWidget">
+    <button class="chat-btn" onclick="toggleChat()">
+      <i class="fa fa-robot"></i>
+    </button>
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-header">
+        Library AI Assistant
+        <span onclick="toggleChat()" style="cursor:pointer; color:#94a3b8;">&times;</span>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="message msg-ai">Hello! I am your Library AI. How can I help you find a book today?</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask about books..." onkeypress="handleChatKey(event)">
+        <button onclick="sendMessage()"><i class="fa fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Auth Module -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
+
+    // TODO: Replace this with your actual Firebase config from the Firebase Console!
+    const firebaseConfig = {
+      apiKey: "AIzaSyA9OMdl2RrEFR2oxSt87vAiyU72w9lJsqc",
+      authDomain: "library-management-667d4.firebaseapp.com",
+      projectId: "library-management-667d4",
+      storageBucket: "library-management-667d4.firebasestorage.app",
+      messagingSenderId: "230318164342",
+      appId: "1:230318164342:web:18399f66d917a061d71257",
+      measurementId: "G-HQP7Z8B6Y6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    const googleBtn = document.getElementById("googleSignInBtn");
+    if (googleBtn) {
+      googleBtn.addEventListener("click", async () => {
+        try {
+          const result = await signInWithPopup(auth, provider);
+          const user = result.user;
+          const idToken = await user.getIdToken();
+
+          const res = await fetch("http://127.0.0.1:5000/verify-admin-google", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ idToken })
+          });
+
+          const data = await res.json();
+          if (res.ok && data.success) {
+            window.googleLoginSuccess();
+          } else {
+            alert("Login failed: " + (data.message || "Unauthorized email"));
+          }
+        } catch (err) {
+          console.error(err);
+          alert("Error during Google Login. Did you insert your firebaseConfig securely? " + err.message);
+        }
+      });
+    }
+  </script>
+
+</body>
+
+</html>
